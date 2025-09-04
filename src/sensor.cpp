@@ -11,7 +11,6 @@ double Sensor::read()
     std::uniform_real_distribution<double> dist(minThreshold - 2.0, maxThreshold + 2.0);
     double raw = dist(generator);
 
-    // Fake but realistic conversion math
     double normalized = (raw - minThreshold) / (maxThreshold - minThreshold);
     double scaled = std::pow(normalized, 1.05) * scale; // simulate sensor calibration
     double finalValue = scaled + offset;
